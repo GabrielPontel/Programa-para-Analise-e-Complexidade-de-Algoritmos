@@ -190,9 +190,9 @@ def medir_dados_ordenacao(tamanho):
     dados = {}
 
     # Teste Bubble Sort
-    inicio = time.time()
+    inicio = time.perf_counter()
     qtd_iteracoes = bubble_sort(arr)
-    fim = time.time() 
+    fim = time.perf_counter() 
     dados["Bubble"]={
         "Tempo (s)": fim - inicio,
         "Iteracoes": qtd_iteracoes,
@@ -200,9 +200,9 @@ def medir_dados_ordenacao(tamanho):
     }
 
     # Teste Bubble Sort Otimizado
-    inicio = time.time()
+    inicio = time.perf_counter()
     qtd_iteracoes = bubble_sort_optimized(arr)
-    fim = time.time() 
+    fim = time.perf_counter() 
     dados["Bubble+"]={
         "Tempo (s)": fim - inicio,
         "Iteracoes": qtd_iteracoes,
@@ -210,9 +210,9 @@ def medir_dados_ordenacao(tamanho):
     }
 
     # Teste Selection Sort
-    inicio = time.time()
+    inicio = time.perf_counter()
     qtd_iteracoes = selection_sort(arr)
-    fim = time.time() 
+    fim = time.perf_counter() 
     dados["Selection"]={
         "Tempo (s)": fim - inicio,
         "Iteracoes": qtd_iteracoes,
@@ -220,9 +220,9 @@ def medir_dados_ordenacao(tamanho):
     }
 
     # Teste Insertion Sort
-    inicio = time.time()
+    inicio = time.perf_counter()
     qtd_iteracoes = insertion_sort(arr)
-    fim = time.time() 
+    fim = time.perf_counter() 
     dados["Insertion"]={
         "Tempo (s)": fim - inicio,
         "Iteracoes": qtd_iteracoes,
@@ -230,9 +230,9 @@ def medir_dados_ordenacao(tamanho):
     }
 
     # Teste merge Sort
-    inicio = time.time()
+    inicio = time.perf_counter()
     ordenado, qtd_iteracoes = merge_sort(arr)
-    fim = time.time() 
+    fim = time.perf_counter() 
     dados["Merge"]={
         "Tempo (s)": fim - inicio,
         "Iteracoes": qtd_iteracoes,
@@ -240,9 +240,9 @@ def medir_dados_ordenacao(tamanho):
     }
 
     # Teste quick Sort
-    inicio = time.time()
+    inicio = time.perf_counter()
     ordenado,qtd_iteracoes = quick_sort(arr)
-    fim = time.time() 
+    fim = time.perf_counter() 
     dados["Quick"]={
         "Tempo (s)": fim - inicio,
         "Iteracoes": qtd_iteracoes,

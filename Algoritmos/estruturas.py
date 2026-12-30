@@ -14,16 +14,20 @@ class LinkedList:
         self.head = None
         self.size = 0
 
+    #Insere no final e retorna quantos nós foram percorridos
     def append(self, data):
+        cont = 0
         new_node = Node(data)
         if not self.head:
             self.head = new_node
         else:
             current = self.head
             while current.next:
+                cont += 1
                 current = current.next
             current.next = new_node
         self.size += 1
+        return cont
 
     def get(self, index):
         if index < 0 or index >= self.size:
@@ -33,15 +37,15 @@ class LinkedList:
             current = current.next
         return current.data
 
-    #Faz a busca forca bruta na estrutura de lista
+    #Faz a busca forca bruta na estrutura de lista e retorna a quantidade de comparações
     def search(self, elemento):
         lista = self.head
         i = 0
         while lista:
+            i += 1
             if lista.data == elemento:
                 return i
             lista = lista.next
-            i += 1
         return i
 
     def remove(self, elemento):
@@ -132,8 +136,10 @@ class Queue:
     def size(self):
         return len(self.items)
     
+    #Retorna a quantidade de comparações feitas na busca
     def buscar_na_fila(self, elemento):
-        for i, item in enumerate(self.items):
+        i = 0
+        for i, item in enumerate(self.items, start=1):
             if item == elemento:
                 return i
         return i
@@ -145,30 +151,30 @@ def test_list_array(n, elemento):
 
     # Inserção
     lista = []
-    start = time.time()
+    start = time.perf_counter()
     for i in range(n):
         lista.append(i)
         cont+=1
-    end = time.time()
+    end = time.perf_counter()
     insercao = end - start
 
     #Pesquisa
-    start = time.time()
+    start = time.perf_counter()
     pos = -1
     for i, valor in enumerate(lista):
         cont+=1
         if valor == elemento:
             pos = i
             break
-    end = time.time()
+    end = time.perf_counter()
     pesquisa = end - start
 
     #Remoção
-    start = time.time()
+    start = time.perf_counter()
     while lista:
         cont += 1
         lista.pop()
-    end = time.time()
+    end = time.perf_counter()
     remocao = end - start
     return insercao, pesquisa, remocao, cont
 
@@ -178,26 +184,26 @@ def test_linked_list(n, elemento):
     cont = 0
 
     # Inserção
-    start = time.time()
+    start = time.perf_counter()
     for i in range(n):
         cont+=1
-        linked_list.append(i)
-    end = time.time()
+        cont += linked_list.append(i)
+    end = time.perf_counter()
     insercao = end - start
 
     # Pesquisa
-    start = time.time()
+    start = time.perf_counter()
     cont += linked_list.search(elemento)
-    end = time.time()
+    end = time.perf_counter()
     pesquisa = end - start
 
     # Remoção (todos)
-    start = time.time()
+    start = time.perf_counter()
     while linked_list.head is not None:
         cont+=1
         bolean, quant= linked_list.remove(linked_list.head.data)
         cont+=quant
-    remocao = time.time() - start
+    remocao = time.perf_counter() - start
 
     return insercao, pesquisa, remocao, cont
 
@@ -207,24 +213,24 @@ def test_stack(n, elemento):
     cont = 0
 
     # Inserção (push)
-    start = time.time()
+    start = time.perf_counter()
     for i in range(n):
         cont += 1
         stack.push(i)
-    insercao = time.time() - start
+    insercao = time.perf_counter() - start
    
     # Pesquisa
-    start = time.time()
+    start = time.perf_counter()
     pos, quant = stack.search_purist(elemento)
     cont+= quant
-    pesquisa = time.time() - start
+    pesquisa = time.perf_counter() - start
 
     # Remoção (pop)
-    start = time.time()
+    start = time.perf_counter()
     while not stack.is_empty():
         cont+=1
         stack.pop()
-    remocao = time.time() - start
+    remocao = time.perf_counter() - start
 
     return insercao, pesquisa, remocao, cont
 
@@ -235,23 +241,23 @@ def test_queue(n, elemento):
     cont = 0
 
     # Inserção (enqueue)
-    start = time.time()
+    start = time.perf_counter()
     for i in range(n):
         cont+=1
         queue.enqueue(i)
-    insercao = time.time() - start
+    insercao = time.perf_counter() - start
 
      # Pesquisa
-    start = time.time()
+    start = time.perf_counter()
     cont += queue.buscar_na_fila(elemento)
-    pesquisa = time.time() - start
+    pesquisa = time.perf_counter() - start
 
     # Remoção (dequeue)
-    start = time.time()
+    start = time.perf_counter()
     while not queue.is_empty():
         cont+=1
         queue.dequeue()
-    remocao = time.time() - start
+    remocao = time.perf_counter() - start
 
     return insercao, pesquisa, remocao, cont
 

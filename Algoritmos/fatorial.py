@@ -27,9 +27,9 @@ def fatorial_recursivo(n):
 def medir_dados_fatoriais(quantidade):
     dados = {}
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, resultado = fatorial_iterativo(quantidade)
-    end = time.time()
+    end = time.perf_counter()
     dados["Iterativo"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,
@@ -37,9 +37,9 @@ def medir_dados_fatoriais(quantidade):
         "Complexidade": "O(n)"
     }
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, resultado = fatorial_recursivo(quantidade)
-    end = time.time()
+    end = time.perf_counter()
     dados["Recursivo"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,

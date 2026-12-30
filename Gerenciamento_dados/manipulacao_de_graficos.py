@@ -84,7 +84,7 @@ def criar_tabela(frame_pai, dados, titulo):
             valor = info.get(col, "-")
 
             # Formatação especial para tempo
-            if col.lower() == "tempo":
+            if col.lower().startswith("tempo"):
                 valor = f"{valor:.6f}"
 
             linha.append(valor)

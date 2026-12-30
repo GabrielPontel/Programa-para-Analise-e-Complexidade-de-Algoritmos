@@ -56,7 +56,7 @@ def crivo_de_atkin(limite):
     cont = 0
 
     if limite < 2:
-        return cont, []
+        return cont, 0
 
     # Inicializar o array de primos
     primo = [False] * (limite + 1)
@@ -116,7 +116,7 @@ def crivo_eratostenes_lista(limite):
 def crivo_segmentado(limite):
     cont = 0 
     if limite < 2:
-        return cont, []
+        return cont, 0
 
     import math
 
@@ -166,9 +166,9 @@ def medir_dados_primos(quantidade):
 
     dados = {}
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, qtd_primos = listar_primos_forca_bruta(quantidade)
-    end = time.time()
+    end = time.perf_counter()
     dados["Força Bruta"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,
@@ -176,21 +176,21 @@ def medir_dados_primos(quantidade):
         "Complexidade": "O(n²)"
     }
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, qtd_primos = crivo_de_eratostenes(quantidade)
-    end = time.time()
+    end = time.perf_counter()
     dados["Eratóstenes"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,
         "Quantidade de Primos": qtd_primos,
-        "Complexidade": "O(n log n)"
+        "Complexidade": "O(n log log n)"
     }
 
 
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, qtd_primos = crivo_de_atkin(quantidade)
-    end = time.time()
+    end = time.perf_counter()
     dados["Atkin"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,
@@ -199,14 +199,14 @@ def medir_dados_primos(quantidade):
     }
 
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, qtd_primos = crivo_segmentado(quantidade)
-    end = time.time()
+    end = time.perf_counter()
     dados["Segmentado"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,
         "Quantidade de Primos": qtd_primos,
-        "Complexidade": "O(n)"
+        "Complexidade": "O(n log log n)"
     }
 
 

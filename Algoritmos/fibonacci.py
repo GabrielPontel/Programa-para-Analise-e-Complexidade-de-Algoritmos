@@ -16,21 +16,21 @@ def fibonacci_iterativo(n):
 #-----------------------------------------------------------------
 
 #Faz o fibonacci a partir de recursões
-def fibonacci_recursivo(n, cont=0):
-    cont += 1
+def fibonacci_recursivo(n):
+    cont = 1 #conta apenas a chamada atual
     if n <= 1:
         return cont, n
     
-    c1, v1 = fibonacci_recursivo(n - 1, cont)
-    c2, v2 = fibonacci_recursivo(n - 2, cont)
+    c1, v1 = fibonacci_recursivo(n - 1)
+    c2, v2 = fibonacci_recursivo(n - 2)
     
-    return c1 + c2, v1 + v2
+    return cont + c1 + c2, v1 + v2
 
 #-----------------------------------------------------------------
 
 #Tem se um vetor para armazenar os fibonacci dos numeros, não precisando repetir esse processo.
-def fibonacci_memoizacao(n, memo=None, cont=0):
-    cont += 1
+def fibonacci_memoizacao(n, memo=None):
+    cont = 1 #conta apenas a chamada atual
     
     if memo is None:
         memo = {}
@@ -41,11 +41,11 @@ def fibonacci_memoizacao(n, memo=None, cont=0):
     if n <= 1:
         return cont, n
     
-    c1, v1 = fibonacci_memoizacao(n-1, memo, cont)
-    c2, v2 = fibonacci_memoizacao(n-2, memo, cont)
+    c1, v1 = fibonacci_memoizacao(n-1, memo)
+    c2, v2 = fibonacci_memoizacao(n-2, memo)
     
     memo[n] = v1 + v2
-    return c1 + c2, memo[n]
+    return cont + c1 + c2, memo[n]
 
 #-----------------------------------------------------------------
 
@@ -76,9 +76,9 @@ def medir_dados_fibonacci(quantidade):
     
     dados = {}
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, resultado = fibonacci_iterativo(quantidade)
-    end = time.time()
+    end = time.perf_counter()
 
     dados["Iterativo"] = {
         "Tempo (s)": end - start,
@@ -87,20 +87,20 @@ def medir_dados_fibonacci(quantidade):
         "Complexidade": "O(n)"
     }
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, resultado = fibonacci_recursivo(quantidade)
-    end = time.time()
+    end = time.perf_counter()
 
     dados["Recursivo"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,
         "Resultado": resultado,
-        "Complexidade": "O(n²)"
+        "Complexidade": "O(2ⁿ)"
     }
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, resultado = fibonacci_memoizacao(quantidade)
-    end = time.time() 
+    end = time.perf_counter() 
 
     dados["Memo-Vetor"] = {
         "Tempo (s)": end - start,
@@ -109,9 +109,9 @@ def medir_dados_fibonacci(quantidade):
         "Complexidade": "O(n)"
     }
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, resultado= fibonacci_memo_contador(quantidade)
-    end = time.time()
+    end = time.perf_counter()
 
     dados["Memo-Cache"] = {
         "Tempo (s)": end - start,

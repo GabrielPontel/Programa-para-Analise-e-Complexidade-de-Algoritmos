@@ -24,7 +24,7 @@ def busca_binaria(arr, alvo):
 #E retorna caso ache a posição do elemento, se não retorna -1.
 def busca_linear(lista, elemento):
     cont = 0
-    for i in range(0, len(lista)-1):
+    for i in range(0, len(lista)):
         cont += 1
         if lista[i] == elemento:
             return cont, i
@@ -38,9 +38,9 @@ def medir_dados_buscas(quantidade, elemento):
     arr = list(range(quantidade))
     dados = {}
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, pos = busca_linear(arr, elemento)
-    end = time.time()
+    end = time.perf_counter()
     dados["Busca Linear"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,
@@ -49,9 +49,9 @@ def medir_dados_buscas(quantidade, elemento):
     }
 
 
-    start = time.time()
+    start = time.perf_counter()
     qtd_iteracoes, pos = busca_binaria(arr, elemento)
-    end = time.time()
+    end = time.perf_counter()
     dados["Busca Binaria"] = {
         "Tempo (s)": end - start,
         "Iteracoes": qtd_iteracoes,

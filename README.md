@@ -2,6 +2,10 @@
 
 Este projeto reúne implementações de diversos algoritmos clássicos da Ciência da Computação, desenvolvidos com o objetivo de estudar seu funcionamento, desempenho e complexidade computacional. Além da implementação prática, o projeto busca comparar diferentes abordagens para resolução de problemas e analisar sua eficiência por meio da contagem de operações realizadas.
 
+## Demonstração
+
+![Demonstração do programa](docs/demonstracao.gif)
+
 ## Objetivos
 
 - Implementar algoritmos fundamentais da computação.
